@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartBrush - Editar cepillado</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; padding: 0 15px; color: #222; }
+        h1 { color: #1a6fb5; }
+        .error { background: #f8d7da; padding: 10px; border-radius: 4px; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input { padding: 6px; width: 260px; }
+        button { padding: 6px 14px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Editar cepillado</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form method="post" th:action="@{/cepillados/{id}(id=${cepillado.id})}" th:object="${cepillado}">
+        <label for="fechaHora">Fecha y hora</label>
+        <input type="datetime-local" id="fechaHora" th:field="*{fechaHora}">
+
+        <label for="duracion">Duración (segundos)</label>
+        <input type="number" id="duracion" th:field="*{duracion}" min="1" required>
+
+        <p>
+            <button type="submit">Guardar cambios</button>
+            <a th:href="@{/cepillados}">Cancelar</a>
+        </p>
+    </form>
+</body>
+</html>
