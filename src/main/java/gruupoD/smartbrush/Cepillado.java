@@ -1,4 +1,4 @@
-package gruupoD.smartbrush; // <- pon aquí TU paquete
+package gruupoD.smartbrush; 
 
 import java.time.LocalDateTime;
 
